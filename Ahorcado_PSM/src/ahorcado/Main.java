@@ -10,13 +10,16 @@ public class Main
         Diccionario diccionario = new Diccionario();
         String palabra = diccionario.obtenerPalabraAleatoria();
         PartidaAhorcado partida = new PartidaAhorcado(palabra);
+        VistaConsola vista = new VistaConsola();
 
         System.out.println("=== JUEGO DEL AHORCADO (v1.0) ===");
+        vista.mostrarAhorcado(partida.getIntentosFallidos());
         System.out.println("Palabra secreta (" + partida.getLongitudPalabra() + " letras): "
-                + partida.obtenerPalabraOculta());
+                			+ partida.obtenerPalabraOculta());
 
         boolean salir = false;
-        while (!salir)
+        
+        while (!salir && partida.getIntentosFallidos() < PartidaAhorcado.MAX_INTENTOS)
         {
             System.out.print("\nIntroduce una letra (o 0 para salir): ");
             String entrada = scanner.nextLine();
@@ -25,7 +28,6 @@ public class Main
             {
                 salir = true;
             }
-            
             else if (entrada.length() > 0)
             {
                 char letra = entrada.charAt(0);
@@ -35,12 +37,14 @@ public class Main
                 {
                     System.out.println("¡Acierto! La letra '" + Character.toUpperCase(letra) + "' está en la palabra.");
                 }
-                
                 else
                 {
                     System.out.println("Fallo. La letra '" + Character.toUpperCase(letra) + "' no está.");
                 }
 
+                vista.mostrarAhorcado(partida.getIntentosFallidos());
+                System.out.println("Errores: " + partida.getIntentosFallidos() + "/" + PartidaAhorcado.MAX_INTENTOS
+                        + " (Intentos restantes: " + partida.getIntentosRestantes() + ")");
                 System.out.println("Progreso: " + partida.obtenerPalabraOculta());
             }
         }
