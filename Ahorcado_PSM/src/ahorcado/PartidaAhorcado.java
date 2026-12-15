@@ -16,6 +16,23 @@ public class PartidaAhorcado
         }
     }
 
+    public boolean probarLetra(char letra)
+    {
+        char letraMayuscula = Character.toUpperCase(letra);
+        boolean acierto = false;
+
+        for (int i = 0; i < palabraSecreta.length(); i++)
+        {
+            if (palabraSecreta.charAt(i) == letraMayuscula)
+            {
+                progreso[i] = letraMayuscula;
+                acierto = true;
+            }
+        }
+
+        return acierto;
+    }
+
     public String obtenerPalabraOculta()
     {
         String resultado = "";
@@ -23,7 +40,6 @@ public class PartidaAhorcado
         for (int i = 0; i < progreso.length; i++)
         {
             resultado = resultado + progreso[i];
-            
             if (i < progreso.length - 1)
             {
                 resultado = resultado + " ";
