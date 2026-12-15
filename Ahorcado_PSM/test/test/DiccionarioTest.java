@@ -1,34 +1,20 @@
 package test;
 
-import static org.junit.jupiter.api.Assertions.*; 
-
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
-class DiccionarioTest {
+import ahorcado.Diccionario;
 
-	@BeforeAll
-	static void setUpBeforeClass() throws Exception {
-	}
+class DiccionarioTest
+{
+    @Test
+    void testObtenerPalabraAleatoriaValida()
+    {
+        Diccionario diccionario = new Diccionario();
+        String palabra = diccionario.obtenerPalabraAleatoria();
 
-	@AfterAll
-	static void tearDownAfterClass() throws Exception {
-	}
-
-	@BeforeEach
-	void setUp() throws Exception {
-	}
-
-	@AfterEach
-	void tearDown() throws Exception {
-	}
-
-	@Test
-	void test() {
-		fail("Not yet implemented");
-	}
-
+        assertNotNull(palabra, "La palabra no debe ser nula");
+        assertFalse(palabra.isEmpty(), "La palabra no debe estar vacía");
+        assertEquals(palabra.toUpperCase(), palabra, "La palabra debe estar en mayúsculas");
+    }
 }
