@@ -15,11 +15,10 @@ public class Main
         System.out.println("=== JUEGO DEL AHORCADO (v1.0) ===");
         vista.mostrarAhorcado(partida.getIntentosFallidos());
         System.out.println("Palabra secreta (" + partida.getLongitudPalabra() + " letras): "
-                			+ partida.obtenerPalabraOculta());
+                + partida.obtenerPalabraOculta());
 
         boolean salir = false;
-        
-        while (!salir && partida.getIntentosFallidos() < PartidaAhorcado.MAX_INTENTOS)
+        while (!salir && !partida.estaTerminada())
         {
             System.out.print("\nIntroduce una letra (o 0 para salir): ");
             String entrada = scanner.nextLine();
@@ -49,7 +48,22 @@ public class Main
             }
         }
 
+        System.out.println("\n=================================");
+        if (partida.estaGanada())
+        {
+            System.out.println("¡VICTORIA! Has adivinado la palabra: " + partida.getPalabraSecreta());
+        }
+        else if (partida.estaPerdida())
+        {
+            System.out.println("DERROTA. Has agotado los " + PartidaAhorcado.MAX_INTENTOS + " intentos.");
+            System.out.println("La palabra secreta era: " + partida.getPalabraSecreta());
+        }
+        else
+        {
+            System.out.println("Partida abandonada.");
+        }
+        System.out.println("=================================");
+
         scanner.close();
-        System.out.println("Ejecución finalizada.");
     }
 }
