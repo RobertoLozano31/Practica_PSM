@@ -22,6 +22,7 @@ class PartidaAhorcadoTest
         assertEquals("_ _ _ _", partida.obtenerPalabraOculta());
         assertEquals(0, partida.getIntentosFallidos());
         assertEquals(6, partida.getIntentosRestantes());
+        assertFalse(partida.estaTerminada());
     }
 
     @Test
@@ -55,7 +56,7 @@ class PartidaAhorcadoTest
     }
 
     @Test
-    void testMaximoSeisIntentosFallidos()
+    void testMaximoSeisIntentosFallidosYDerrota()
     {
         char[] letrasErroneas = { 'B', 'C', 'D', 'E', 'F', 'G', 'H' };
 
@@ -66,5 +67,21 @@ class PartidaAhorcadoTest
 
         assertEquals(6, partida.getIntentosFallidos());
         assertEquals(0, partida.getIntentosRestantes());
+        assertTrue(partida.estaPerdida());
+        assertFalse(partida.estaGanada());
+        assertTrue(partida.estaTerminada());
+    }
+
+    @Test
+    void testVictoriaAlAdivinarTodasLasLetras()
+    {
+        partida.probarLetra('J');
+        partida.probarLetra('A');
+        assertFalse(partida.estaGanada());
+
+        partida.probarLetra('V');
+        assertTrue(partida.estaGanada());
+        assertFalse(partida.estaPerdida());
+        assertTrue(partida.estaTerminada());
     }
 }
