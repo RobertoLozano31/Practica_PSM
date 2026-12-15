@@ -20,6 +20,8 @@ class PartidaAhorcadoTest
     {
         assertEquals(4, partida.getLongitudPalabra());
         assertEquals("_ _ _ _", partida.obtenerPalabraOculta());
+        assertEquals(0, partida.getIntentosFallidos());
+        assertEquals(6, partida.getIntentosRestantes());
     }
 
     @Test
@@ -29,6 +31,7 @@ class PartidaAhorcadoTest
 
         assertTrue(acierto);
         assertEquals("_ A _ A", partida.obtenerPalabraOculta());
+        assertEquals(0, partida.getIntentosFallidos());
     }
 
     @Test
@@ -41,11 +44,27 @@ class PartidaAhorcadoTest
     }
 
     @Test
-    void testProbarLetraFallida()
+    void testProbarLetraFallidaIncrementaErrores()
     {
         boolean acierto = partida.probarLetra('Z');
 
         assertFalse(acierto);
         assertEquals("_ _ _ _", partida.obtenerPalabraOculta());
+        assertEquals(1, partida.getIntentosFallidos());
+        assertEquals(5, partida.getIntentosRestantes());
+    }
+
+    @Test
+    void testMaximoSeisIntentosFallidos()
+    {
+        char[] letrasErroneas = { 'B', 'C', 'D', 'E', 'F', 'G', 'H' };
+
+        for (int i = 0; i < letrasErroneas.length; i++)
+        {
+            partida.probarLetra(letrasErroneas[i]);
+        }
+
+        assertEquals(6, partida.getIntentosFallidos());
+        assertEquals(0, partida.getIntentosRestantes());
     }
 }
