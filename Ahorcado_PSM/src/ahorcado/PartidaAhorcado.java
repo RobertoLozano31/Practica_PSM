@@ -42,6 +42,28 @@ public class PartidaAhorcado
         return acierto;
     }
 
+    public boolean estaGanada()
+    {
+        for (int i = 0; i < progreso.length; i++)
+        {
+            if (progreso[i] == '_')
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean estaPerdida()
+    {
+        return intentosFallidos >= MAX_INTENTOS && !estaGanada();
+    }
+
+    public boolean estaTerminada()
+    {
+        return estaGanada() || estaPerdida();
+    }
+
     public String obtenerPalabraOculta()
     {
         String resultado = "";
