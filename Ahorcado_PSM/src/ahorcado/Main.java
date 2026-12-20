@@ -11,7 +11,7 @@ public class Main
 
         System.out.println("=== JUEGO DEL AHORCADO (v1.1) ===");
         System.out.println("1. Un jugador (contra el sistema)");
-        System.out.println("2. Dos jugadores (alternando roles)");
+        System.out.println("2. Dos jugadores (al mejor de " + SerieAhorcado.MAX_PARTIDAS + " partidas)");
 
         String opcion = "";
         while (!opcion.equals("1") && !opcion.equals("2"))
@@ -46,14 +46,16 @@ public class Main
         else
         {
             SerieAhorcado serie = new SerieAhorcado();
-            boolean continuar = true;
+            boolean abandono = false;
 
-            while (continuar)
+            while (!abandono && !serie.estaTerminada())
             {
                 int proponedor = serie.getProponedorActual();
                 int adivinador = serie.getAdivinadorActual();
+                int numeroPartida = serie.getPartidasJugadas() + 1;
 
-                System.out.println("\n--- PARTIDA " + (serie.getPartidasJugadas() + 1) + " ---");
+                System.out.println("\n--- PARTIDA " + numeroPartida + " DE " + SerieAhorcado.MAX_PARTIDAS + " ---");
+                System.out.println("Marcador -> " + serie.obtenerMarcador());
                 System.out.println("Propone palabra: Jugador " + proponedor
                         + " | Adivina: Jugador " + adivinador);
 
@@ -64,35 +66,42 @@ public class Main
                 System.out.println("\n=================================");
                 if (abandonada)
                 {
-                    System.out.println("Partida abandonada.");
-                    continuar = false;
-                }
-                else if (partida.estaGanada())
-                {
-                    System.out.println("¡Punto para el Jugador " + adivinador
-                            + "! Ha adivinado: " + partida.getPalabraSecreta());
+                    System.out.println("Serie abandonada.");
+                    abandono = true;
                 }
                 else
                 {
-                    System.out.println("¡Punto para el Jugador " + proponedor
-                            + "! La palabra era: " + partida.getPalabraSecreta());
-                }
-                System.out.println("=================================");
+                    boolean ganoAdivinador = partida.estaGanada();
+                    serie.registrarResultado(ganoAdivinador);
 
-                if (continuar)
-                {
-                    System.out.print("¿Jugar otra partida cambiando roles? (s/n): ");
-                    String respuesta = scanner.nextLine().trim();
-
-                    if (respuesta.equalsIgnoreCase("s"))
+                    if (ganoAdivinador)
                     {
-                        serie.alternarRoles();
+                        System.out.println("¡Punto para el Jugador " + adivinador
+                                + "! Ha adivinado: " + partida.getPalabraSecreta());
                     }
                     else
                     {
-                        continuar = false;
+                        System.out.println("¡Punto para el Jugador " + proponedor
+                                + "! La palabra era: " + partida.getPalabraSecreta());
                     }
+
+                    System.out.println("Marcador actualizado -> " + serie.obtenerMarcador());
                 }
+                System.out.println("=================================");
+            }
+
+            if (!abandono && serie.estaTerminada())
+            {
+                System.out.println("\n*********************************");
+                System.out.println("FIN DE LA SERIE (" + serie.getPartidasJugadas()
+                        + "/" + SerieAhorcado.MAX_PARTIDAS + " partidas)");
+                System.out.println("Marcador final -> " + serie.obtenerMarcador());
+                System.out.println("¡GANADOR: Jugador " + serie.getGanadorSerie() + "!");
+                System.out.println("*********************************");
+            }
+            else if (abandono)
+            {
+                System.out.println("Marcador al abandonar -> " + serie.obtenerMarcador());
             }
         }
 
