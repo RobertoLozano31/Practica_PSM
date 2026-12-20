@@ -7,12 +7,14 @@ public class PartidaAhorcado
     private String palabraSecreta;
     private char[] progreso;
     private int intentosFallidos;
+    private String letrasProbadas;
 
     public PartidaAhorcado(String palabraSecreta)
     {
         this.palabraSecreta = palabraSecreta.toUpperCase();
         this.progreso = new char[this.palabraSecreta.length()];
         this.intentosFallidos = 0;
+        this.letrasProbadas = "";
 
         for (int i = 0; i < this.progreso.length; i++)
         {
@@ -20,10 +22,31 @@ public class PartidaAhorcado
         }
     }
 
+    public boolean yaFueProbada(char letra)
+    {
+        char letraMayuscula = Character.toUpperCase(letra);
+
+        for (int i = 0; i < letrasProbadas.length(); i++)
+        {
+            if (letrasProbadas.charAt(i) == letraMayuscula)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public boolean probarLetra(char letra)
     {
         char letraMayuscula = Character.toUpperCase(letra);
+        boolean yaProbada = yaFueProbada(letraMayuscula);
         boolean acierto = false;
+
+        if (!yaProbada)
+        {
+            letrasProbadas = letrasProbadas + letraMayuscula;
+        }
 
         for (int i = 0; i < palabraSecreta.length(); i++)
         {
@@ -34,7 +57,7 @@ public class PartidaAhorcado
             }
         }
 
-        if (!acierto && intentosFallidos < MAX_INTENTOS)
+        if (!acierto && !yaProbada && intentosFallidos < MAX_INTENTOS)
         {
             intentosFallidos++;
         }
@@ -74,6 +97,22 @@ public class PartidaAhorcado
             if (i < progreso.length - 1)
             {
                 resultado = resultado + " ";
+            }
+        }
+
+        return resultado;
+    }
+
+    public String getLetrasProbadas()
+    {
+        String resultado = "";
+
+        for (int i = 0; i < letrasProbadas.length(); i++)
+        {
+            resultado = resultado + letrasProbadas.charAt(i);
+            if (i < letrasProbadas.length() - 1)
+            {
+                resultado = resultado + ", ";
             }
         }
 
