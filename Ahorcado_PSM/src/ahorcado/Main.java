@@ -30,20 +30,31 @@ public class Main
             else if (entrada.length() > 0)
             {
                 char letra = entrada.charAt(0);
-                boolean acierto = partida.probarLetra(letra);
+                char letraMayuscula = Character.toUpperCase(letra);
 
-                if (acierto)
+                if (partida.yaFueProbada(letra))
                 {
-                    System.out.println("¡Acierto! La letra '" + Character.toUpperCase(letra) + "' está en la palabra.");
+                    System.out.println("Ya habías introducido la letra '" + letraMayuscula
+                            + "'. No consume intento.");
                 }
                 else
                 {
-                    System.out.println("Fallo. La letra '" + Character.toUpperCase(letra) + "' no está.");
+                    boolean acierto = partida.probarLetra(letra);
+
+                    if (acierto)
+                    {
+                        System.out.println("¡Acierto! La letra '" + letraMayuscula + "' está en la palabra.");
+                    }
+                    else
+                    {
+                        System.out.println("Fallo. La letra '" + letraMayuscula + "' no está.");
+                    }
                 }
 
                 vista.mostrarAhorcado(partida.getIntentosFallidos());
                 System.out.println("Errores: " + partida.getIntentosFallidos() + "/" + PartidaAhorcado.MAX_INTENTOS
                         + " (Intentos restantes: " + partida.getIntentosRestantes() + ")");
+                System.out.println("Letras probadas: " + partida.getLetrasProbadas());
                 System.out.println("Progreso: " + partida.obtenerPalabraOculta());
             }
         }
